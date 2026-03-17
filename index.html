@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Brush Script MT',cursive;
+  background:#ffdbe6;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.active{ display:flex; }
+
+.container{ max-width:360px; padding:20px }
+
+img{ width:100%; border-radius:20px }
+
+.btn{
+  margin-top:12px;
+  background:#ff6f91;
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.heart{ border-radius:50px }
+
+.hidden{ display:none }
+
+.glow{
+  text-shadow:0 0 5px #fff,0 0 10px #ff9ac1,0 0 15px #ff6f91;
+}
+
+/* petals */
+.petal{
+  position:fixed;
+  top:-20px;
+  width:12px;
+  height:12px;
+  background:#ffb6c1;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg) }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="container">
+<img src="her-photo.jpg">
+<h2 class="glow">You Lilliput, this is for you 💖</h2>
+<p>— by your brother</p>
+<button class="btn heart" onclick="start()">❤️ Click Me</button>
+<p id="m1" class="hidden"></p>
+<button id="n1" class="btn hidden" onclick="next(2)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="container">
+<img src="edit.jpg">
+<video id="vid2" class="hidden" controls>
+  <source src="video2.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid2', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m2','I know I keep teasing you and saying you’re not that beautiful, but the truth is completely the opposite. You’re honestly one of the most beautiful and cutest people I know. It’s not just how you look, it’s the way you smile, the way you talk, and just the way you are. I don’t say it enough, but yeah… you’re really, really beautiful')">❤️</button>
+<p id="m2" class="hidden"></p>
+<button class="btn" onclick="next(3)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="container">
+<img src="edit2.jpg">
+<video id="vid3" class="hidden" controls>
+  <source src="video3.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid3', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m3','Out of everything life could’ve given me, having you as my sister is something I’ll always be grateful for. I genuinely feel lucky to have you in my life. You bring a kind of happiness and warmth that no one else can replace. Even on bad days, just knowing you’re there makes everything a little better')">❤️</button>
+<p id="m3" class="hidden"></p>
+<button class="btn" onclick="next(4)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<div class="container">
+<img src="photo2.jpg">
+<video id="vid4" class="hidden" controls>
+  <source src="video4.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid4', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m4','I know we fight, argue, and sometimes annoy each other a lot. But no matter how many times that happens, one thing never changes—I always come back to you. Because at the end of everything, you’re my sister, and that means more than any fight ever could. I could never leave you.')">❤️</button>
+<p id="m4" class="hidden"></p>
+<button class="btn" onclick="next(5)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<div class="container">
+<img src="edit3.jpg">
+<video id="vid5" class="hidden" controls>
+  <source src="video5.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid5', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m5','I know there have been times when people left you, especially when you needed them the most. And maybe I can’t change that, but I can promise you one thing—I will never be part of that list. No matter how hard things get, I’m not going anywhere. You’ll always have me.')">❤️</button>
+<p id="m5" class="hidden"></p>
+<button class="btn" onclick="next(6)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<div class="container">
+<img src="edit4.jpg">
+<video id="vid6" class="hidden" controls>
+  <source src="video6.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid6', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m6','I don’t say this enough, but I truly love you more than words can explain. It’s not something that changes with time or situations. Whether you’re at your happiest or going through your hardest moments, I’ll always be right here, loving you the same way.')">❤️</button>
+<p id="m6" class="hidden"></p>
+<button class="btn" onclick="next(7)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 7 (NEW - MEMORY FEEL) -->
+<div class="page" id="p7">
+<div class="container">
+<img src="edit5.jpg">
+<video id="vid7" class="hidden" controls>
+  <source src="video7.mp4" type="video/mp4">
+</video>
+<button class="btn" onclick="playVideo('vid7', this)">▶ Play Video</button>
+
+<button class="btn heart" onclick="reveal('m7','Every memory with you, no matter how small, means a lot to me. Whether it was something funny, random, or even a small conversation, I carry those moments with me. They remind me how special you are to me.')">❤️</button>
+<p id="m7" class="hidden"></p>
+<button class="btn" onclick="next(8)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 8 (NEW - DISTANCE) -->
+<div class="page" id="p8">
+<div class="container">
+<button class="btn heart" onclick="reveal('m8','Even if distance keeps us apart, it can never change the bond we have. You’re always close to my heart, no matter how far you are. And honestly, no distance is strong enough to change that')">❤️</button>
+<p id="m8" class="hidden"></p>
+<button class="btn" onclick="next(9)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 9 (NEW - SUPPORT) -->
+<div class="page" id="p9">
+<div class="container">
+<button class="btn heart" onclick="reveal('m9','No matter what happens in your life, good or bad, I’ll always stand by you. You don’t have to face anything alone. I’ll always be there, in every situation, supporting you.')">❤️</button>
+<p id="m9" class="hidden"></p>
+<button class="btn" onclick="next(10)">Next →</button>
+</div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="p10">
+<div class="container">
+<h1 class="glow" style="color:#ff6f91">ly ankita hehe 🫶🏻🤭🤚🏻</h1>
+</div>
+</div>
+
+<script>
+// petals
+for(let i=0;i<25;i++){
+  let p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(p);
+}
+
+// typing
+function typeText(el,text){
+  el.innerHTML='';
+  let i=0;
+  function t(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(t,20);
+    }
+  }
+  t();
+}
+
+// reveal
+function reveal(id,text){
+  let el=document.getElementById(id);
+  el.classList.remove('hidden');
+  typeText(el,text);
+}
+
+// start
+function start(){
+  let a=document.getElementById('song');
+  a.currentTime=32;
+  a.play();
+
+  let text=`No matter how far you are, you’ve never really been far from me. Distance might keep us in different places, but it has never changed what you mean to me. You’re not just my sister, you’re my comfort, my strength, and someone I can always count on. I miss the little moments with you, the laughter, the chaos, everything. Even from miles away, you still feel close. No matter where life takes us, I’ll always be right here for you`;
+  reveal('m1',text);
+  document.getElementById('n1').classList.remove('hidden');
+}
+
+// next
+function next(num){
+  document.getElementById('song').pause();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+num).classList.add('active');
+}
+
+// play video
+function playVideo(id, btn){
+  let v = document.getElementById(id);
+  v.classList.remove('hidden');
+  v.play();
+  btn.style.display='none';
+}
+
+</script>
+
+</body>
+</html>
